@@ -174,7 +174,7 @@ TEST_P(NumberLexerParameterizedTest, RecognizesNumberVariants) {
     EXPECT_EQ(tokens[0].value, std::string(GetParam()));
 }
 
-INSTANTIATE_TEST_CASE_P(
+INSTANTIATE_TEST_SUITE_P(
     NumberInputs,
     NumberLexerParameterizedTest,
     ::testing::Values(
@@ -205,13 +205,9 @@ static const char* identifierInputs[] = {
     "value9"
 };
 
-INSTANTIATE_TEST_CASE_P(
+INSTANTIATE_TEST_SUITE_P(
     IdentifierInputs,
     IdentifierLexerParameterizedTest,
     ::testing::ValuesIn(identifierInputs)
 );
 
-int main(int argc, char** argv) {
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

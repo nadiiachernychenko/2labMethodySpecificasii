@@ -18,6 +18,8 @@ FetchContent_MakeAvailable(googletest)
 
 add_library(lexer_lib
     Lexer.cpp
+    FileSourceReader.cpp
+    LexerRunner.cpp
 )
 
 target_include_directories(lexer_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -39,5 +41,19 @@ target_link_libraries(lexer_tests
     gtest_main
 )
 
+add_executable(lexer_mock_tests
+    LexerRunnerMockTests.cpp
+)
+
+target_link_libraries(lexer_mock_tests
+    PRIVATE
+    lexer_lib
+    gtest
+    gtest_main
+    gmock
+    gmock_main
+)
+
 include(GoogleTest)
 gtest_discover_tests(lexer_tests)
+gtest_discover_tests(lexer_mock_tests)
